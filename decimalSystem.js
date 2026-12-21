@@ -309,3 +309,54 @@ function factorial(num) {
 
 
 
+
+
+// var isPalindrome = function(x) {
+//     const toCheck = x
+//     let sum = 0
+//     while(x > 0){
+//         const digit = x % 10 
+//         sum  = sum * 10 + digit
+//         x = Math.floor(x /10)
+//     }
+// console.log(sum)
+//     if(sum === toCheck) return true
+//     else return false
+// }
+
+// console.log(isPalindrome(124))
+
+
+
+// Roman to integer
+
+
+function romanToInteger(str) {
+    const romanValue = new Map()
+
+    romanValue.set('I', 1)
+    romanValue.set('V', 5)
+    romanValue.set('X', 10)
+    romanValue.set('L', 50)
+    romanValue.set('C', 100)
+    romanValue.set('D', 500)
+    romanValue.set('M', 1000)
+
+
+    let num = 0
+    for (let i = 0; i < str.length; i++) {
+        const currValue = romanValue.get(str[i])
+        const nextValue = romanValue.get(str[i + 1])
+        if (nextValue > currValue) {
+            num += nextValue - currValue
+            i++
+        } else num += currValue
+
+
+    }
+    return num
+}
+
+console.log(romanToInteger('MCMXCIV'))
+
+

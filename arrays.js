@@ -678,33 +678,73 @@
 // Output: Length = 4, SubArray = [2, 3, 4, 5]
 
 
-function longestIncreasingSubarray(arr) {
-    if (arr.length === 0) {
-        return { subArr: [], length: 0 }
-    }
+// function longestIncreasingSubarray(arr) {
+//     if (arr.length === 0) {
+//         return { subArr: [], length: 0 }
+//     }
 
-    let currentStart = 0
-    let bestStart = 0
-    let maxLength = 1
+//     let currentStart = 0
+//     let bestStart = 0
+//     let maxLength = 1
 
-    for (let i = 1; i < arr.length; i++) {
+//     for (let i = 1; i < arr.length; i++) {
 
-        if (arr[i] <= arr[i - 1]) {
-            currentStart = i
-        }
+//         if (arr[i] <= arr[i - 1]) {
+//             currentStart = i
+//         }
 
-        const currentLength = i - currentStart + 1
+//         const currentLength = i - currentStart + 1
 
-        if (currentLength > maxLength) maxLength = currentLength
-        // If currentLength is greater than maxLength,
-        bestStart = cu
-    }
+//         if (currentLength > maxLength) maxLength = currentLength
+//         // If currentLength is greater than maxLength,
+//         bestStart = cu
+//     }
 
-    return {
-        subArr: arr.slice(bestStart, bestStart + maxLength),
-        length: maxLength
-    }
-}
+//     return {
+//         subArr: arr.slice(bestStart, bestStart + maxLength),
+//         length: maxLength
+//     }
+// }
 
 
-console.log(longestIncreasingSubarray([1, 2, 3, 4, 2, 3]))
+// console.log(longestIncreasingSubarray([1, 2, 3, 4, 2, 3]))
+
+//brute Force
+// function twoSum(nums, target) {
+//     const indArr = []
+//     for (let i = 0; i < nums.length; i++) {
+//         for (let j = i + 1; j < nums.length; j++) {
+//             if (nums[i] + nums[j] === target) {
+//                 indArr.push(i, j)
+//                 return indArr
+//             }
+//         }
+//     }
+
+//     return indArr
+// }
+
+
+// console.log(twoSum([2, 5, 5, 11], 10))
+
+
+
+// //maps
+// function twoSum(nums, target) {
+//     const seen = new Map()
+//     for (let i = 0; i < nums.length; i++) {
+//         const need = target - nums[i]
+//         if (seen.has(need)) {
+//             return [seen.get(need), i]
+//         }
+
+//         seen.set(nums[i], i)
+//     }
+
+//     return []
+// }
+
+
+// console.log(twoSum([2, 5, 5, 15], 10))
+
+
